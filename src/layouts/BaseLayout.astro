@@ -1,0 +1,66 @@
+---
+/**
+ * Shared page shell: <head>, Google Analytics, nav, header image and footer.
+ * The nav/header/footer are still rendered client-side by the custom
+ * elements in /public/assets/site.js, exactly as before.
+ */
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+
+// Fallback nav for visitors without JavaScript. Keep in sync with
+// NAV_LINKS in public/assets/site.js.
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/on-a-ship-to-america/', label: 'On a Ship to America' },
+  { href: '/art-jewelry-gold/', label: 'Art, Jewelry & Gold' },
+  { href: '/manfred/', label: 'Manfred' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title set:html={title} />
+  {description && <meta name="description" content={description}>}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script is:inline src="/assets/site.js" defer></script>
+  <!-- Google tag (gtag.js) -->
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-GXY554L6N3"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-GXY554L6N3');
+  </script>
+</head>
+<body>
+
+  <site-nav></site-nav>
+  <noscript>
+    <nav aria-label="Primary" style="background:var(--color-dark);padding:0.75rem 1.25rem;">
+      {navLinks.map((link, i) => (
+        <a
+          href={link.href}
+          style={i < navLinks.length - 1 ? 'color:var(--color-link-soft);margin-right:1rem;' : 'color:var(--color-link-soft);'}
+        >{link.label}</a>
+      ))}
+    </nav>
+  </noscript>
+
+  <site-header></site-header>
+
+  <slot />
+
+  <site-footer></site-footer>
+</body>
+</html>

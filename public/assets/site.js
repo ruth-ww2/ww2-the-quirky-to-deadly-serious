@@ -16,11 +16,11 @@
 
   // Single source of truth for navigation. Update links here only.
   var NAV_LINKS = [
-    { href: '/index.html', label: 'Home' },
-    { href: '/on-a-ship-to-america.html', label: 'On a Ship to America' },
-    { href: '/art-jewelry-gold.html', label: 'Art, Jewelry & Gold' },
-    { href: '/manfred.html', label: 'Manfred' },
-    { href: '/contact.html', label: 'Contact' }
+    { href: '/', label: 'Home' },
+    { href: '/on-a-ship-to-america/', label: 'On a Ship to America' },
+    { href: '/art-jewelry-gold/', label: 'Art, Jewelry & Gold' },
+    { href: '/manfred/', label: 'Manfred' },
+    { href: '/contact/', label: 'Contact' }
   ];
 
   var HEADER_IMG = {
@@ -36,10 +36,12 @@
     return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   }
 
-  // Normalize a path so "/", "/index.html" and "" all compare as the home page.
+  // Normalize a path so "/manfred", "/manfred/" and "/manfred/index.html"
+  // all compare equal, and "", "/" and "/index.html" are the home page.
   function normalizePath(path) {
-    if (!path || path === '/' || /\/index\.html$/.test(path)) {
-      return '/index.html';
+    path = (path || '/').replace(/index\.html$/, '').replace(/\.html$/, '');
+    if (path.charAt(path.length - 1) !== '/') {
+      path += '/';
     }
     return path;
   }
@@ -50,7 +52,7 @@
   class SiteHeaderElement extends HTMLElement {
     connectedCallback() {
       this.innerHTML =
-        '<a href="/index.html" aria-label="' + escapeAttr(SITE_TITLE) + ' home">' +
+        '<a href="/" aria-label="' + escapeAttr(SITE_TITLE) + ' home">' +
         '<img src="' + escapeAttr(HEADER_IMG.src) + '"' +
         ' alt="' + escapeAttr(HEADER_IMG.alt) + '"' +
         ' width="' + HEADER_IMG.width + '" height="' + HEADER_IMG.height + '"' +
@@ -76,7 +78,7 @@
 
       this.innerHTML =
         '<nav class="site-nav__bar" aria-label="Primary">' +
-          '<a class="site-nav__brand" href="/index.html">WWII &mdash; <em>from the Quirky to the Deadly Serious</em></a>' +
+          '<a class="site-nav__brand" href="/">WWII &mdash; <em>from the Quirky to the Deadly Serious</em></a>' +
           '<button class="nav-toggle" type="button" aria-expanded="false"' +
           ' aria-controls="site-nav-menu" aria-label="Open navigation menu">' +
             '<span class="nav-toggle__bar"></span>' +
