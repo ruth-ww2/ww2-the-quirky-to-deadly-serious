@@ -1029,25 +1029,26 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      align-items: flex-end;
-      gap: 1.5rem 2rem;
-      margin: 2.5rem 0 0;
+      align-items: flex-start;
+      gap: 1.5rem 0.75rem;
+      margin: 0;
     }
 
     .reader__figures figure {
-      flex: 0 1 auto;
-      max-width: 100%;
+      flex: 0 1 300px;
+      min-inline-size: 0;
+      max-inline-size: 100%;
       margin: 0;
     }
 
     .reader__text .reader__figures figcaption {
-      font-size: var(--text-caption);
+      font-size: var(--text-summary);
       font-weight: 400;
-      line-height: 1.5;
-      text-wrap: pretty;
+      font-style: normal;
+      line-height: 1.45;
+      text-wrap: balance;
       color: var(--color-caption);
-      max-width: 22rem;
-      margin: 0.75rem auto 0;
+      margin: 0.5rem auto 0;
     }
 
     .reader__text .reader__figures-caption,
@@ -1328,12 +1329,12 @@
     }
 
     .reader-band figcaption,
+    .reader-band .reader__text .reader__figures figcaption,
     .reader-band .reader__colophon,
     .reader-band .reader .reader__colophon p {
       color: var(--color-band-text);
     }
 
-    .reader-band .reader__figures figcaption,
     .reader-band .reader__text .reader__figures-caption,
     .reader-band .reader__text .reader__intro,
     .reader-band .reader__text .reader__page-meta {
