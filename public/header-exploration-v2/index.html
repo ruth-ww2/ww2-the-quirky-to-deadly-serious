@@ -24,8 +24,8 @@ h1{font:700 clamp(28px,4vw,46px)/1.08 'Libre Baskerville',Georgia,serif;margin:0
 .grid{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
 figure{margin:0}
 figcaption{font-size:13px;color:var(--mut);margin:0 0 6px}
-.ph{flex:390 1 0}.tb{flex:820 1 0}.full{flex:1 1 100%}
-.vp{position:relative;overflow:hidden;box-shadow:0 1px 3px rgb(0 0 0/.25),0 8px 24px rgb(0 0 0/.12);background:#fff}
+.ph{flex:390 1 0;max-width:390px}.tb{flex:820 1 0;max-width:820px}.full{flex:1 1 100%}.vb{max-width:1440px}
+.vp{position:relative;overflow:hidden;max-width:2000px;box-shadow:0 1px 3px rgb(0 0 0/.25),0 8px 24px rgb(0 0 0/.12);background:#fff}
 .ph .vp{border-radius:16px}
 .vp iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
 </style>
@@ -50,7 +50,7 @@ const ideas = {
 const sizes = [
   {c:'ph', w:390, h:844, l:'Phone, 390 px'},
   {c:'tb', w:820, h:1180, l:'Tablet, 820 px'},
-  {c:'full', w:1440, h:900, l:'Desktop, 1440 px'},
+  {c:'full vb', w:1440, h:900, l:'Desktop, 1440 px'},
   {c:'full', w:2000, h:1125, l:'Wide screen, 2000 px'}
 ];
 const tabs = document.getElementById('tabs'), grid = document.getElementById('grid'), note = document.getElementById('note');
