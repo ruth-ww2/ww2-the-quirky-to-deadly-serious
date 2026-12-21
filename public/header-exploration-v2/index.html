@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruth's header ideas on the Manfred page</title>
+<meta name="claude:search" content="Three website header designs for a World War II book site, each shown in place at the top of the book's online reading page. Each design appears at phone, tablet, desktop and extra-wide screen widths in scrollable frames. Like a responsive design review or device preview sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e8e4,#141414);--ink:light-dark(#151515,#ececec);--mut:light-dark(#4f4f4f,#b0b0b0);--card:light-dark(#fff,#1d1d1d);--line:light-dark(#cfcdc7,#343434);--acc:light-dark(#b0101f,#ff5a5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,'Times New Roman',serif;overflow-x:clip}
+.wrap{max-width:1600px;margin:0 auto;padding:32px clamp(16px,3vw,40px) 60px}
+h1{font:700 clamp(28px,4vw,46px)/1.08 'Libre Baskerville',Georgia,serif;margin:0 0 10px}
+.lead{max-width:70ch;color:var(--mut);margin:0 0 18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.tabs a{font:600 15px/44px Georgia,serif;padding:0 18px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;text-decoration:none}
+.tabs a[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{max-width:80ch;margin:0 0 20px}
+.grid{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--mut);margin:0 0 6px}
+.ph{flex:390 1 0}.tb{flex:820 1 0}.full{flex:1 1 100%}
+.vp{position:relative;overflow:hidden;box-shadow:0 1px 3px rgb(0 0 0/.25),0 8px 24px rgb(0 0 0/.12);background:#fff}
+.ph .vp{border-radius:16px}
+.vp iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Ruth's header ideas on the Manfred page</h1>
+<p class="lead">Revised ideas 2, 4 and 6, plus two new takes on idea 6, in place at the top of the Manfred reading page at four screen widths. The cover and blurb section now uses the exact dark gray of the picture's ground. Each frame is the real page at that width, and you can scroll inside it.</p>
+<nav class="tabs" aria-label="Header idea" id="tabs"></nav>
+<p class="note" id="note"></p>
+<div class="grid" id="grid"></div>
+</div>
+<script>
+{
+const ideas = {
+  'idea-2': {n:'Idea 2: text in the sky', d:'Changed from Ruth\u2019s notes: words one line lower, larger tagline, larger name in a deeper red.'},
+  'idea-4': {n:'Idea 4: cut-out letters', d:'Changed from Ruth\u2019s notes: larger tagline, larger name in a brighter red, no plane wing on phones.'},
+  'idea-6': {n:'Idea 6: black side panel', d:'Changed from Ruth\u2019s notes: words one line higher, larger tagline, larger name in a brighter red, whole plane in view.'},
+  'idea-6-black': {n:'Idea 6: all black', d:'Like idea 6, with the ground, grass, tanks and tree trunks of the picture in pure black, and the cover and blurb section on black too.'},
+  'idea-6-seamless': {n:'Idea 6: seamless', d:'Like idea 6, with the side panel in the same dark gray as the ground of the picture and the cover and blurb section, so nothing breaks the color.'}
+};
+const sizes = [
+  {c:'ph', w:390, h:844, l:'Phone, 390 px'},
+  {c:'tb', w:820, h:1180, l:'Tablet, 820 px'},
+  {c:'full', w:1440, h:900, l:'Desktop, 1440 px'},
+  {c:'full', w:2000, h:1125, l:'Wide screen, 2000 px'}
+];
+const tabs = document.getElementById('tabs'), grid = document.getElementById('grid'), note = document.getElementById('note');
+tabs.innerHTML = Object.keys(ideas).map(k => `<a href="#${k}">${ideas[k].n}</a>`).join('');
+const fit = () => {
+  for (const vp of grid.querySelectorAll('.vp')) {
+    const f = vp.firstElementChild, w = +f.width, h = +f.height;
+    const s = Math.min(1, vp.clientWidth / w);
+    f.style.transform = `scale(${s})`;
+    vp.style.height = (h * s) + 'px';
+  }
+};
+const show = () => {
+  let k = location.hash.slice(1);
+  if (!ideas[k]) k = 'idea-2';
+  for (const a of tabs.querySelectorAll('a')) a.setAttribute('aria-current', a.getAttribute('href') === '#' + k);
+  note.textContent = ideas[k].d;
+  grid.innerHTML = sizes.map(s => `<figure class="${s.c}"><figcaption>${s.l}</figcaption><div class="vp"><iframe src="${k}.html" width="${s.w}" height="${s.h}" title="${ideas[k].n}, ${s.l}" loading="lazy"></iframe></div></figure>`).join('');
+  requestAnimationFrame(fit);
+};
+const ro = new ResizeObserver(() => requestAnimationFrame(fit));
+ro.observe(grid);
+addEventListener('hashchange', show);
+show();
+}
+</script>
+</body>
+</html>
