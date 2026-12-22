@@ -110,6 +110,15 @@
 
 /* Cover and blurb background matches the bottom of the illustration exactly */
 :root{--color-bg:#323232}
+
+/* Dec 22: Ruth asked for larger text, mainly the tagline and her name */
+.v2 h1{font-size:clamp(24px,3.7cqi,64px)}
+.v2 .sub{font-size:clamp(20px,3cqi,50px)}
+.v2 .by{font-size:clamp(19px,2.5cqi,42px)}
+.v2 .txt{max-width:60cqi;padding-top:7cqi}
+.v2 .scene{margin-top:-15cqi}
+@container (max-width:1000px){.v2 .txt{max-width:76cqi;padding-top:8.5cqi}.v2 .scene{margin-top:-11.8cqi}}
+@container (max-width:640px){.v2 .txt{max-width:none;padding-top:21.7cqi}.v2 .scene{margin-top:3cqi}}
 </style>
 </head>
 <body>
