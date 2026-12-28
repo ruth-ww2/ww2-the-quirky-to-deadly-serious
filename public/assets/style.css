@@ -1399,3 +1399,144 @@
     .reader-band .reader__prayer img {
       padding: 0;
     }
+
+    /* ============================================================
+       On a Ship to America: one place to change this book's colors
+       ============================================================ */
+    .ship-page .reader-band {
+      --color-band-bg: #FBF8F1;
+      --color-band-text: #222222;
+    }
+
+    .ship-page .reader-band h1,
+    .ship-page .reader-band .reader__book-title,
+    .ship-page .reader-band .reader__chapter h2,
+    .ship-page .reader-band .reader__toc h2 {
+      color: var(--color-band-text);
+    }
+
+    .ship-page .reader__text h3 {
+      margin: 2.5rem 0 0.75rem;
+      font-family: var(--font-display);
+      color: inherit;
+    }
+
+    .ship-page .reader__text figure img {
+      width: auto;
+    }
+
+    .ship-page .reader__text .book-notice {
+      max-width: 65ch;
+      margin: 1.75rem auto 0;
+    }
+
+    .ship-page .reader__text .book-notice p {
+      font-family: var(--font-sans);
+      font-size: clamp(1rem, 1.5vw, 1.08rem);
+      line-height: 1.6;
+      color: var(--color-notice-text);
+      max-width: none;
+      margin: 0;
+    }
+
+    .reader__anchor {
+      display: block;
+      scroll-margin-top: 1.5rem;
+    }
+
+    .book-page .reader__crumb {
+      max-width: 65ch;
+      margin: 0 auto 2rem;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+    }
+
+    .book-page .reader__sources {
+      max-width: 65ch;
+      margin: 2rem auto 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+    }
+
+    .reader__pager {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1rem;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid currentColor;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+    }
+
+    .reader__pager a:last-child {
+      text-align: right;
+    }
+
+    .reader__pager a,
+    .reader__crumb a,
+    .reader__sources a {
+      color: var(--color-accent-on-light);
+    }
+
+    .reader__toc-pending {
+      color: var(--color-band-caption);
+    }
+
+    .reader__toc-pages {
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      color: var(--color-band-caption);
+      margin-left: 0.45em;
+      white-space: nowrap;
+    }
+
+    .reader__toc-warning {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      color: var(--color-band-caption);
+      margin-top: 0.2em;
+    }
+
+    .reader__poem-divider {
+      text-align: center;
+      letter-spacing: 0.15em;
+      color: var(--color-band-ornament);
+      margin: 2rem auto;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .reader__table-wrap {
+      overflow-x: auto;
+    }
+
+    .reader__table-wrap table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .reader__table-wrap th,
+    .reader__table-wrap td {
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #d9d2c3;
+    }
+
+    .reader__patents {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 600px) {
+      .reader__pager {
+        grid-template-columns: 1fr;
+      }
+
+      .reader__pager a:last-child {
+        text-align: left;
+      }
+    }

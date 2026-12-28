@@ -1,0 +1,84 @@
+---
+// src/layouts/ChapterLayout.astro
+import BaseLayout from './BaseLayout.astro';
+import { BOOK, CHAPTERS, chapterUrl, neighbors } from '../data/on-a-ship.js';
+
+const { slug, image } = Astro.props;
+const { chapter, prev, next } = neighbors(slug);
+const creditsReady = Boolean(CHAPTERS.find((c) => c.slug === 'credits')?.ready);
+const canonical = new URL(chapterUrl(slug), Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Chapter',
+  name: chapter.nav,
+  url: canonical,
+  pageStart: chapter.pages[0],
+  pageEnd: chapter.pages[1],
+  isPartOf: {
+    '@type': 'Book',
+    name: BOOK.title,
+    isbn: BOOK.isbn,
+    author: { '@type': 'Person', name: BOOK.author },
+    url: new URL(BOOK.base, Astro.site).href,
+  },
+};
+---
+<BaseLayout
+  title={`${chapter.seoTitle} | On a Ship to America`}
+  description={chapter.description}
+  canonical={canonical}
+  image={image}
+  noindex={BOOK.noindex}
+>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <main class="manfred-page ship-page" id="top">
+    <div class="reader-band">
+      <div class="book-page reader">
+        <p class="reader__crumb"><a href={BOOK.base}>&larr; {BOOK.title}</a></p>
+        <article class="reader__text" id={`p-${chapter.pages[0]}`}>
+          <header class="reader__title">
+            {chapter.num && <p class="reader__chapter-num">Chapter {chapter.num}</p>}
+            <h1><slot name="title">{chapter.nav}</slot></h1>
+          </header>
+          <slot />
+        </article>
+        {chapter.num && creditsReady && (
+          <p class="reader__sources"><a href={`${chapterUrl('credits')}#sources-${slug}`}>Sources for this chapter</a></p>
+        )}
+        <nav class="reader__pager" aria-label="Chapters">
+          {prev?.ready ? <a rel="prev" href={chapterUrl(prev.slug)}>Previous: {prev.nav}</a> : <span></span>}
+          <a href={BOOK.base}>Contents</a>
+          {next?.ready ? <a rel="next" href={chapterUrl(next.slug)}>Next: {next.nav}</a> : <span></span>}
+        </nav>
+        <p class="reader__back"><a href="#top">Back to top &uarr;</a></p>
+      </div>
+    </div>
+  </main>
+  <script is:inline>
+    (function () {
+      if (window.location.hash && window.location.hash !== '#top') return;
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (nav && nav.type === 'back_forward') return;
+
+      function scrollToContent() {
+        if (window.scrollY > 0) return;
+        var target = document.getElementById('top');
+        if (!target) return;
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      }
+
+      function scheduleScroll() {
+        window.requestAnimationFrame(function () {
+          window.setTimeout(scrollToContent, 150);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', scheduleScroll, { once: true });
+      } else {
+        scheduleScroll();
+      }
+    })();
+  </script>
+</BaseLayout>

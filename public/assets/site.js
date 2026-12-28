@@ -68,7 +68,9 @@
       var currentPath = normalizePath(window.location.pathname);
 
       var items = NAV_LINKS.map(function (link) {
-        var isCurrent = normalizePath(link.href) === currentPath;
+        var target = normalizePath(link.href);
+        var isCurrent = target === currentPath ||
+          (target !== '/' && currentPath.indexOf(target) === 0);
         return (
           '<li><a href="' + escapeAttr(link.href) + '"' +
           (isCurrent ? ' aria-current="page"' : '') + '>' +

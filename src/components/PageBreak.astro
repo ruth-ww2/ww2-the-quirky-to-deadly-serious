@@ -1,0 +1,9 @@
+---
+// src/components/PageBreak.astro
+const { n, last = false } = Astro.props;
+---
+<div class="reader__page-break">
+  <p class="reader__page-meta"><span class="reader__page-book">Page {n}</span></p>
+  <hr>
+</div>
+{!last && <span id={`p-${n + 1}`} class="reader__anchor"></span>}
