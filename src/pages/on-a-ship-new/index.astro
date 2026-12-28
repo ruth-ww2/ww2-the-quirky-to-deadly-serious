@@ -89,25 +89,97 @@ const schema = {
         </div>
 
         <!-- ========== Table of Contents (Pages 3–4) ========== -->
-        <nav class="reader__toc" id="contents" aria-label="Contents">
+        <nav class="reader__toc ship-toc" id="contents" aria-label="Contents">
           <h2>Table of Contents</h2>
-          <ol>
+          <p class="ship-toc__col-head">Page #</p>
+          <ol class="ship-toc__list">
             {CHAPTERS.map((c) => {
-              const label = c.num ? `Chapter ${c.num} — ${c.nav}` : c.nav;
-              const pageRange =
-                c.pages[0] === c.pages[1] ? `p. ${c.pages[0]}` : `pp. ${c.pages[0]}–${c.pages[1]}`;
+              const baseHref = chapterUrl(c.slug);
+              if (c.tocRows) {
+                return c.tocRows.map((row) => {
+                  const href = row.hash ? `${baseHref}#${row.hash}` : baseHref;
+                  return (
+                    <li class:list={['ship-toc__row', 'ship-toc__row--standalone', row.backmatter && 'ship-toc__row--backmatter']}>
+                      <span class:list={['ship-toc__page', !c.ready && 'ship-toc__page--pending']}>{row.page}</span>
+                      <span class="ship-toc__entry">
+                        {c.ready ? (
+                          <a href={href}>
+                            {row.title}
+                            {row.note && <> <em class="ship-toc__note">{row.note}</em></>}
+                          </a>
+                        ) : (
+                          <span class="reader__toc-pending">
+                            {row.title}
+                            {row.note && <> <em class="ship-toc__note">{row.note}</em></>}
+                          </span>
+                        )}
+                      </span>
+                    </li>
+                  );
+                });
+              }
+
               return (
-                <li>
-                  {c.ready ? (
-                    <a href={chapterUrl(c.slug)}>{label}</a>
+                <li class="ship-toc__group">
+                  <div class:list={['ship-toc__heading', !c.ready && 'reader__toc-pending']}>
+                    {c.ready ? (
+                      <a href={baseHref}>
+                        {c.num && <span class="ship-toc__num">Chapter {c.num}</span>}
+                        {c.tocTitleHtml ? (
+                          <span set:html={c.tocTitleHtml} />
+                        ) : (
+                          <span>{c.tocTitle ?? c.tocHeading}</span>
+                        )}
+                      </a>
+                    ) : (
+                      <span>
+                        {c.num && <span class="ship-toc__num">Chapter {c.num}</span>}
+                        {c.tocTitleHtml ? (
+                          <span set:html={c.tocTitleHtml} />
+                        ) : (
+                          <span>{c.tocTitle ?? c.tocHeading}</span>
+                        )}
+                      </span>
+                    )}
+                  </div>
+
+                  {c.tocItems ? (
+                    <>
+                      {c.tocMeta && <p class="ship-toc__meta ship-toc__meta--indented">{c.tocMeta}</p>}
+                      <ol class="ship-toc__sublist">
+                        {c.tocItems.map((item) => {
+                          const itemHref = item.hash ? `${baseHref}#${item.hash}` : baseHref;
+                          return (
+                            <li class="ship-toc__row">
+                              <span class:list={['ship-toc__page', !c.ready && 'ship-toc__page--pending']}>{item.page}</span>
+                              <span class="ship-toc__subentry">
+                                {c.ready ? (
+                                  <a href={itemHref}>
+                                    {item.titleHtml ? <span set:html={item.titleHtml} /> : item.title}
+                                  </a>
+                                ) : (
+                                  <span class="reader__toc-pending">
+                                    {item.titleHtml ? <span set:html={item.titleHtml} /> : item.title}
+                                  </span>
+                                )}
+                                {item.warning && (
+                                  <span class="reader__toc-warning">{item.warning}</span>
+                                )}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ol>
+                    </>
                   ) : (
-                    <span class="reader__toc-pending">{label}</span>
-                  )}
-                  <span class="reader__toc-pages">{pageRange}</span>
-                  {c.warning && (
-                    <span class="reader__toc-warning">
-                      Content warning: contains what may be considered disturbing information and graphic imagery relating to controversial Victorian-era and early-1900s medical practices (pp. 13–15).
-                    </span>
+                    <div class="ship-toc__row ship-toc__row--single">
+                      <span class:list={['ship-toc__page', !c.ready && 'ship-toc__page--pending']}>{c.tocPage}</span>
+                      {c.tocMeta && (
+                        <span class:list={['ship-toc__meta', c.tocMetaItalic && 'ship-toc__meta--italic']}>
+                          {c.tocMeta}
+                        </span>
+                      )}
+                    </div>
                   )}
                 </li>
               );

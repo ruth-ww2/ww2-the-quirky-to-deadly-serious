@@ -1494,9 +1494,147 @@
     .reader__toc-warning {
       display: block;
       font-family: var(--font-sans);
+      font-style: normal;
+      font-weight: 400;
       font-size: var(--text-xs);
       color: var(--color-band-caption);
-      margin-top: 0.2em;
+      margin-top: 0.25em;
+    }
+
+    /* Detailed Table of Contents matching Ruth's book (/on-a-ship-new/) */
+    .reader-band .ship-toc {
+      --toc-page-col: 5.5rem;
+      --toc-col-gap: 1rem;
+    }
+
+    .reader-band .ship-toc .ship-toc__col-head {
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      color: var(--color-band-caption);
+      margin: 0 0 0.65rem;
+    }
+
+    .reader-band .ship-toc ol {
+      list-style: none;
+    }
+
+    .reader-band .ship-toc li {
+      padding-left: 0;
+    }
+
+    .reader-band .ship-toc li + li {
+      margin-top: 0;
+    }
+
+    .reader-band .ship-toc li::before {
+      content: none;
+    }
+
+    .reader-band .ship-toc .ship-toc__row {
+      display: grid;
+      grid-template-columns: var(--toc-page-col) minmax(0, 1fr);
+      column-gap: var(--toc-col-gap);
+      align-items: baseline;
+    }
+
+    .reader-band .ship-toc .ship-toc__row--standalone + .ship-toc__row--standalone {
+      margin-top: 0.55rem;
+    }
+
+    .reader-band .ship-toc .ship-toc__row--backmatter {
+      margin-top: 1.5rem;
+    }
+
+    .reader-band .ship-toc .ship-toc__page {
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-band-text-soft);
+      white-space: nowrap;
+    }
+
+    .reader-band .ship-toc .ship-toc__page--pending {
+      color: var(--color-band-caption);
+    }
+
+    .reader-band .ship-toc .ship-toc__entry,
+    .reader-band .ship-toc .ship-toc__heading {
+      font-weight: 700;
+    }
+
+    .reader-band .ship-toc .ship-toc__entry a,
+    .reader-band .ship-toc .ship-toc__heading a {
+      color: var(--color-band-text);
+      text-decoration: underline;
+      text-decoration-color: var(--color-band-rule);
+      text-underline-offset: 0.2em;
+    }
+
+    .reader-band .ship-toc .ship-toc__subentry a {
+      color: var(--color-band-text-soft);
+      text-decoration: underline;
+      text-decoration-color: var(--color-band-rule);
+      text-underline-offset: 0.2em;
+    }
+
+    .reader-band .ship-toc a:hover {
+      color: var(--color-accent-on-light);
+      text-decoration-color: var(--color-accent-on-light);
+    }
+
+    .reader-band .ship-toc .ship-toc__note {
+      color: var(--color-accent-on-light);
+      font-style: italic;
+    }
+
+    .reader-band .ship-toc .ship-toc__group {
+      margin-top: 1.5rem;
+    }
+
+    .reader-band .ship-toc .ship-toc__num {
+      margin-right: 0.55em;
+    }
+
+    .reader-band .ship-toc .ship-toc__meta {
+      font-family: var(--font-display);
+      font-size: 0.94em;
+      font-weight: 400;
+      color: var(--color-accent-on-light);
+      margin: 0.15rem 0 0;
+    }
+
+    .reader-band .ship-toc .ship-toc__meta--indented {
+      padding-left: calc(var(--toc-page-col) + var(--toc-col-gap));
+    }
+
+    .reader-band .ship-toc .ship-toc__meta--italic {
+      font-style: italic;
+    }
+
+    .reader-band .ship-toc .ship-toc__row--single {
+      margin-top: 0.25rem;
+    }
+
+    .reader-band .ship-toc .ship-toc__row--single .ship-toc__meta {
+      margin: 0;
+    }
+
+    .reader-band .ship-toc .ship-toc__sublist {
+      margin-top: 0.45rem;
+    }
+
+    .reader-band .ship-toc .ship-toc__sublist .ship-toc__row + .ship-toc__row {
+      margin-top: 0.45rem;
+    }
+
+    .reader-band .ship-toc .ship-toc__subentry {
+      font-style: italic;
+    }
+
+    .reader-band .ship-toc .ship-toc__subentry u {
+      text-underline-offset: 0.15em;
     }
 
     .reader__poem-divider {
@@ -1532,6 +1670,11 @@
     }
 
     @media (max-width: 600px) {
+      .reader-band .ship-toc {
+        --toc-page-col: 4.5rem;
+        --toc-col-gap: 0.75rem;
+      }
+
       .reader__pager {
         grid-template-columns: 1fr;
       }
